@@ -1,0 +1,86 @@
+{
+  "name": "Pedo Protection Integration",
+  "version": "1.0.0",
+  "description": "Advanced content monitoring and user verification system to protect against inappropriate content involving minors",
+  "author": "M.E.R.C.Y Security Team",
+  "main": "index.js",
+  "category": "security",
+  "features": [
+    "Real-time content monitoring using AI",
+    "Automatic content detection and flagging",
+    "User message history analysis",
+    "Confidence-based automated actions",
+    "Server-wide scanning capabilities",
+    "Enhanced OAuth identity verification",
+    "Whitelist-based access control",
+    "Comprehensive audit logging"
+  ],
+  "permissions": [
+    "ViewChannels",
+    "SendMessages", 
+    "ManageMessages",
+    "BanMembers",
+    "KickMembers",
+    "ReadMessageHistory",
+    "ManageRoles",
+    "ViewAuditLog"
+  ],
+  "requirements": {
+    "openai_api": {
+      "required": true,
+      "description": "OpenAI API key for content analysis",
+      "env_var": "OPENAI_API_KEY"
+    },
+    "pedo_bot_token": {
+      "required": true,
+      "description": "Dedicated bot token for pedo protection operations",
+      "env_var": "PEDO_BOT_TOKEN"
+    }
+  },
+  "configuration": {
+    "monitoring": {
+      "enabled": true,
+      "confidence_threshold": 0.7,
+      "auto_ban_threshold": 0.9,
+      "scan_history_days": 30
+    },
+    "notifications": {
+      "alert_channel": null,
+      "admin_dm": true,
+      "webhook_url": null
+    },
+    "whitelist": {
+      "users": [],
+      "roles": []
+    }
+  },
+  "api": {
+    "commands": [
+      {
+        "name": "checkmessages",
+        "description": "Check messages sent by a specific user",
+        "permissions": ["Administrator"]
+      },
+      {
+        "name": "serverscan", 
+        "description": "Perform server-wide content scan",
+        "permissions": ["Administrator"]
+      },
+      {
+        "name": "userlist",
+        "description": "List flagged users and their scores",
+        "permissions": ["Administrator"]
+      }
+    ],
+    "events": ["messageCreate", "messageUpdate", "guildMemberAdd"]
+  },
+  "security": {
+    "sandboxed": true,
+    "requires_verification": true,
+    "data_storage": "encrypted",
+    "audit_logging": true
+  },
+  "repository": "https://github.com/mercy-security/pedo-protection-integration",
+  "support": "https://discord.gg/mercy-security",
+  "documentation": "https://github.com/mercy-security/pedo-protection-integration/wiki"
+}
